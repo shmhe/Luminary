@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luminary - Отзывы</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --gray-light: #cccccc;
+            --gray: #888888;
+            --gray-dark: #1a1a1a;
+            --gray-darker: #0a0a0a;
+            --red: #8a0000;
+            --gold: #f0c040;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .logo-text {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* ===================== HEADER ===================== */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #333;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1600px;
+            min-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon span {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.6rem;
+            color: var(--black);
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gray-light);
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.2rem;
+            color: var(--white);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--white);
+            color: var(--black);
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.7rem;
+        }
+
+        /* ===================== REVIEWS HERO ===================== */
+        .reviews-hero {
+            margin-top: 90px;
+            padding: 80px 5% 60px;
+            background: var(--black);
+            text-align: center;
+            border-bottom: 1px solid #222;
+        }
+
+        .reviews-hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .reviews-hero p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===================== SUMMARY ===================== */
+        .reviews-summary {
+            padding: 60px 5%;
+            background: var(--gray-darker);
+            border-bottom: 1px solid #222;
+        }
+
+        .summary-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .summary-score {
+            text-align: center;
+        }
+
+        .summary-score .big-score {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--white);
+            line-height: 1;
+        }
+
+        .summary-score .stars-summary {
+            margin: 15px 0 8px;
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .summary-score .star {
+            font-size: 1.8rem;
+            color: var(--gold);
+        }
+
+        .summary-score .star.empty {
+            color: #333;
+        }
+
+        .summary-score .total {
+            color: var(--gray);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        .summary-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .bar-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            width: 50px;
+            color: var(--white);
+        }
+
+        .bar-label .star-small {
+            color: var(--gold);
+        }
+
+        .bar-track {
+            flex: 1;
+            height: 8px;
+            background: #222;
+            border-radius: 0;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--gold);
+            transition: width 0.8s ease;
+        }
+
+        .bar-count {
+            font-size: 0.85rem;
+            color: var(--gray);
+            width: 40px;
+            text-align: right;
+        }
+
+        /* ===================== FILTERS ===================== */
+        .reviews-section {
+            padding: 60px 5%;
+            background: var(--black);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .reviews-filters {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 24px;
+            background: transparent;
+            border: 1px solid #333;
+            color: var(--gray);
+            font-family: 'Roboto', sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--white);
+            color: var(--white);
+            background: var(--white);
+            color: var(--black);
+        }
+
+        .sort-select {
+            padding: 10px 20px;
+            background: var(--gray-darker);
+            border: 1px solid #333;
+            color: var(--white);
+            font-family: 'Roboto', sans-serif;
+            font-size: 0.85rem;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 35px;
+        }
+
+        /* ===================== REVIEW CARDS ===================== */
+        .reviews-list {
+            max-width: 1410px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .review-card {
+            background: var(--gray-darker);
+            border: 1px solid #222;
+            padding: 30px;
+            transition: border-color 0.3s;
+            animation: fadeInUp 0.4s ease;
+        }
+
+        .review-card:hover {
+            border-color: #444;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            background: #222;
+            border: 1px solid #444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--gold);
+        }
+
+        .review-name {
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .review-meta {
+            color: var(--gray);
+            font-size: 0.8rem;
+            font-weight: 300;
+            margin-top: 2px;
+        }
+
+        .review-product-tag {
+            padding: 4px 12px;
+            background: #111;
+            border: 1px solid #333;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-light);
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 3px;
+            margin-bottom: 12px;
+        }
+
+        .review-stars .star {
+            font-size: 1rem;
+            color: var(--gold);
+        }
+
+        .review-stars .star.empty {
+            color: #333;
+        }
+
+        .review-text {
+            color: var(--gray-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .review-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 1px solid #222;
+        }
+
+        .review-date {
+            color: var(--gray);
+            font-size: 0.8rem;
+            font-weight: 300;
+        }
+
+        .review-helpful {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .helpful-btn {
+            padding: 6px 16px;
+            background: transparent;
+            border: 1px solid #333;
+            color: var(--gray);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Roboto', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .helpful-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .helpful-btn.voted {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(240, 192, 64, 0.1);
+        }
+
+        .helpful-count {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        /* ===================== VERIFIED BADGE ===================== */
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.7rem;
+            color: #4caf50;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-left: 10px;
+        }
+
+        .verified-badge svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        /* ===================== LOAD MORE ===================== */
+        .load-more-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .load-more-btn {
+            padding: 14px 50px;
+            background: transparent;
+            border: 1px solid var(--white);
+            color: var(--white);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .load-more-btn:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        /* ===================== REVIEW FORM ===================== */
+        .review-form-section {
+            padding: 60px 5%;
+            background: var(--gray-darker);
+            border-top: 1px solid #222;
+        }
+
+        .review-form-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .review-form-container .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--gray-light);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--black);
+            border: 1px solid #333;
+            color: var(--white);
+            font-family: 'Roboto', sans-serif;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            border-color: var(--white);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-group select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            cursor: pointer;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .star-rating-input {
+            display: flex;
+            gap: 8px;
+            flex-direction: row-reverse;
+            justify-content: flex-end;
+        }
+
+        .star-rating-input input {
+            display: none;
+        }
+
+        .star-rating-input label {
+            font-size: 2rem;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.2s;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .star-rating-input label:hover,
+        .star-rating-input label:hover ~ label,
+        .star-rating-input input:checked ~ label {
+            color: var(--gold);
+        }
+
+        .submit-review-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--white);
+            border: none;
+            color: var(--black);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .submit-review-btn:hover {
+            background: var(--gray-light);
+        }
+
+        /* ===================== FOOTER ===================== */
+        footer {
+            background: var(--black);
+            padding: 60px 5% 40px;
+            border-top: 1px solid #222;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .footer-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 20px;
+            border: 1px solid #333;
+            color: var(--white);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            font-family: 'Roboto', sans-serif;
+            font-weight: 400;
+            cursor: pointer;
+            background: none;
+            width: 100%;
+            text-align: left;
+        }
+
+        .footer-link:hover {
+            border-color: var(--red);
+            background: #111;
+        }
+
+        .footer-link .arrow {
+            font-size: 0.9rem;
+            line-height: 1;
+            transition: transform 0.3s;
+        }
+
+        .footer-link:hover .arrow {
+            transform: translateX(5px);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #222;
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-logo-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-logo-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-logo-img span {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: var(--black);
+        }
+
+        .footer-logo-text {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-copyright {
+            color: var(--gray);
+            font-size: 0.8rem;
+            font-weight: 300;
+        }
+
+        /* ===================== MODALS ===================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--gray-darker);
+            padding: 40px;
+            border: 1px solid #444;
+            max-width: 800px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .modal-header h2 {
+            color: var(--white);
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .close-modal {
+            font-size: 2rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.3s;
+            background: none;
+            border: none;
+            line-height: 1;
+        }
+
+        .close-modal:hover {
+            color: var(--white);
+        }
+
+        .modal-text {
+            color: var(--gray-light);
+            font-size: 0.95rem;
+            line-height: 1.8;
+            font-weight: 300;
+        }
+
+        .modal-text h3 {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin: 25px 0 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .modal-text h3:first-child {
+            margin-top: 0;
+        }
+
+        .modal-text p {
+            margin-bottom: 15px;
+        }
+
+        .modal-text ol, .modal-text ul {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        .modal-text li {
+            margin-bottom: 10px;
+        }
+
+        .modal-text strong {
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            background: var(--black);
+            margin-bottom: 10px;
+            border: 1px solid #333;
+            align-items: center;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            background: var(--gray-dark);
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.6rem;
+            color: #555;
+            text-transform: uppercase;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h4 {
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cart-item-info p {
+            color: var(--white);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .remove-item {
+            background: var(--black);
+            color: var(--white);
+            border: 1px solid #444;
+            padding: 8px 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .remove-item:hover {
+            border-color: var(--white);
+        }
+
+        .cart-total {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 1.3rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            background: var(--white);
+            border: none;
+            color: var(--black);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .checkout-btn:hover {
+            background: var(--gray-light);
+        }
+
+        /* ===================== MOBILE ===================== */
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+
+        .mobile-menu span {
+            width: 25px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--white);
+            color: var(--black);
+            padding: 15px 30px;
+            font-weight: 700;
+            z-index: 3000;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Roboto', sans-serif;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 968px) {
+            .reviews-hero h1 {
+                font-size: 2rem;
+            }
+
+            .summary-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .modal-content {
+                padding: 25px;
+            }
+
+            .review-header {
+                flex-direction: column;
+            }
+
+            .reviews-filters {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            nav {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===================== HEADER ===================== -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <img class="logo-icon" src="img/logo.png" alt="">
+                <span class="logo-text">Luminary</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="indexaboutus.html">О нас</a></li>
+                <li><a href="indexreviews.html">Отзывы</a></li>
+                <li><a href="indexmousepad.html">Ковры</a></li>
+                <li><a href="#contact">Поддержка</a></li>
+                <li><a href="#" id="accountBtn" onclick="openAccount()">
+                    Профиль
+                </a></li>
+            </ul>
+
+            <div class="cart-icon" onclick="openCart()">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"/>
+                    <circle cx="20" cy="21" r="1"/>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                </svg>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+
+            <button class="mobile-menu" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ===================== REVIEWS HERO ===================== -->
+    <section class="reviews-hero">
+        <h1>Отзывы</h1>
+        <p>Мнения реальных геймеров. Честные отзывы о наших коврах.</p>
+    </section>
+    <!-- ===================== SUMMARY ===================== -->
+    <section class="reviews-summary">
+        <div class="summary-container">
+            <div class="summary-score">
+                <div class="big-score">4.8</div>
+                <div class="stars-summary">
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                    <span class="star">★</span>
+                </div>
+                <div class="total">На основе 247 отзывов</div>
+            </div>
+            <div class="summary-bars">
+                <div class="bar-row">
+                    <span class="bar-label">5 <span class="star-small">★</span></span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 78%"></div></div>
+                    <span class="bar-count">193</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">4 <span class="star-small">★</span></span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 15%"></div></div>
+                    <span class="bar-count">37</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">3 <span class="star-small">★</span></span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 5%"></div></div>
+                    <span class="bar-count">12</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">2 <span class="star-small">★</span></span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 1.5%"></div></div>
+                    <span class="bar-count">4</span>
+                </div>
+                <div class="bar-row">
+                    <span class="bar-label">1 <span class="star-small">★</span></span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 0.5%"></div></div>
+                    <span class="bar-count">1</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== REVIEWS SECTION ===================== -->
+    <section class="reviews-section">
+        <h2 class="section-title">Все отзывы</h2>
+
+        <div class="reviews-filters">
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterReviews('all')">Все</button>
+                <button class="filter-btn" onclick="filterReviews(5)">5 ★</button>
+                <button class="filter-btn" onclick="filterReviews(4)">4 ★</button>
+                <button class="filter-btn" onclick="filterReviews(3)">3 ★</button>
+                <button class="filter-btn" onclick="filterReviews(2)">2 ★</button>
+                <button class="filter-btn" onclick="filterReviews(1)">1 ★</button>
+            </div>
+            <select class="sort-select" id="sortSelect" onchange="sortReviews()">
+                <option value="newest">Сначала новые</option>
+                <option value="oldest">Сначала старые</option>
+                <option value="highest">Высокий рейтинг</option>
+                <option value="lowest">Низкий рейтинг</option>
+                <option value="helpful">Самые полезные</option>
+            </select>
+        </div>
+
+        <div class="reviews-list" id="reviewsList">
+            <!-- Reviews will be rendered by JS -->
+        </div>
+
+        <div class="load-more-container" id="loadMoreContainer">
+            <button class="load-more-btn" onclick="loadMore()">Показать ещё</button>
+        </div>
+    </section>
+    <section class="review-form-section">
+        <div class="review-form-container">
+            <h2 class="section-title">Оставить отзыв</h2>
+            <form id="reviewForm" onsubmit="submitReview(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Ваше имя</label>
+                        <input type="text" id="reviewerName" placeholder="Введите имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="reviewerEmail" placeholder="email@example.com" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Коврик</label>
+                    <select id="reviewerProduct" required>
+                        <option value="">Выберите коврик</option>
+                        <option value="Luminary Dark Hyperspeed">Luminary Dark Hyperspeed</option>
+                        <option value="Luminary Whiteout XXL">Luminary Whiteout XXL</option>
+                        <option value="Luminary TacControl">Luminary TacControl</option>
+                        <option value="Luminary Stealth Graye">Luminary Stealth Gray</option>
+                        <option value="Luminary Neon Void">Luminary Neon Void</option>
+                        <option value="Luminary Sakura Drift">Luminary Sakura Drift</option>
+                        <option value="Luminary Cloud Walker">Luminary Cloud Walker</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Оценка</label>
+                    <div class="star-rating-input">
+                        <input type="radio" id="star5" name="rating" value="5">
+                        <label for="star5">★</label>
+                        <input type="radio" id="star4" name="rating" value="4">
+                        <label for="star4">★</label>
+                        <input type="radio" id="star3" name="rating" value="3">
+                        <label for="star3">★</label>
+                        <input type="radio" id="star2" name="rating" value="2">
+                        <label for="star2">★</label>
+                        <input type="radio" id="star1" name="rating" value="1">
+                        <label for="star1">★</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Ваш отзыв</label>
+                    <textarea id="reviewerText" placeholder="Расскажите о вашем опыте использования..." required></textarea>
+                </div>
+                <button type="submit" class="submit-review-btn">Отправить отзыв</button>
+            </form>
+        </div>
+    </section>
+    <!-- ===================== FOOTER ===================== -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-column">
+                <button class="footer-link" onclick="openFooterModal('Условия возврата', 'returnConditions')">
+                    <span class="arrow">→</span>
+                    Условия возврата
+                </button>
+                <button class="footer-link" onclick="openFooterModal('Публичная оферта', 'publicOffer')">
+                    <span class="arrow">→</span>
+                    Публичная оферта
+                </button>
+            </div>
+            <div class="footer-column">
+                <button class="footer-link" onclick="openFooterModal('Сотрудничество', 'cooperation')">
+                    <span class="arrow">→</span>
+                    Сотрудничество
+                </button>
+                <button class="footer-link" onclick="openFooterModal('Клиентская поддержка', 'support')">
+                    <span class="arrow">→</span>
+                    Клиентская поддержка
+                </button>
+            </div>
+            <div class="footer-column">
+                <button class="footer-link" onclick="openFooterModal('Уход за ковриком', 'care')">
+                    <span class="arrow">→</span>
+                    Уход за ковриком
+                </button>
+                <button class="footer-link" onclick="openFooterModal('Политика конфиденциальности', 'privacyPolicy')">
+                    <span class="arrow">→</span>
+                    Политика конфиденциальности
+                </button>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-logo-group">
+                <img class="footer-logo-img" src="img/logo.png" alt="">
+                <span class="footer-logo-text">Luminary</span>
+            </div>
+            <p class="footer-copyright">© 2026 Luminary. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- ===================== FOOTER MODAL ===================== -->
+    <div class="modal" id="footerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Заголовок</h2>
+                <button class="close-modal" onclick="closeFooterModal()">&times;</button>
+            </div>
+            <div class="modal-text" id="modalText"></div>
+        </div>
+    </div>
+
+    <!-- ===================== CART MODAL ===================== -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Корзина</h2>
+                <button class="close-modal" onclick="closeCart()">&times;</button>
+            </div>
+            <div id="cartItems">
+                <p style="text-align: center; color: #666; padding: 40px;">Корзина пуста</p>
+            </div>
+            <div class="cart-total" id="cartTotal" style="display: none;">
+                <span>Итого:</span>
+                <span id="totalPrice">0 ₽</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" style="display: none;" onclick="checkout()">
+                Оформить заказ
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ===================== FOOTER CONTENT =====================
+        const footerContent = {
+            'returnConditions': `
+                <h3>1. ОЗНАКОМЬТЕСЬ С ВЫШЕИЗЛОЖЕННЫМИ УСЛОВИЯМИ</h3>
+                <p>срок для возврата Товара еще не прошел и сохранены: коробка, упаковочные элементы, за исключением отрывной ленты, а сам Товар является Товаром надлежащего качества без следов эксплуатации и он не входит в Перечень непродовольственных товаров, не подлежащих обмену и возврату, либо товаром ненадлежащего качества с недостатками, которые возникли до передачи Товара вам или по причинам, возникшим до этого момента.</p>
+                <h3>2. Вернуть изделие надлежащего качества можно</h3>
+                <p>если товар не был в употреблении, сохранен его товарный вид, потребительские свойства, а также имеется товарный или кассовый чек. В данном случае стоимость доставки осуществляется за ваш собственный счет.</p>
+                <h3>3. В случае обнаружения заводского брака</h3>
+                <p>свяжитесь с нами любым удобным способом, и мы обязательно решим вопрос в кратчайшие сроки. В данном случае мы организуем доставку самостоятельно за свой счет.</p>
+                <h3>4. Заполните заявление на возврат Товара</h3>
+                <p>шаблон которого представлен ниже.</p>
+                <h3>5. Подписанное заявление на возврат Товара</h3>
+                <p>вложите в коробку, вместе с возвращаемым товаром.</p>
+                <h3>6. Аккуратно упакуйте возвращаемую посылку</h3>
+                <h3>7. Посетите удобный для вас пункт CDEK</h3>
+                <p>и сообщите сотруднику, что хотите сделать клиентский возврат в бренд luminary, назовите код организации — 2505482.</p>
+                <h3>8. Сотрудник cdek проверит</h3>
+                <p>целостность возвращаемого заказа, а так же наличие подписанного заявления на возврат товара.</p>
+                <h3>9. После того, как мы получим возвращаемую посылку</h3>
+                <p>будет произведён возврат денежных средств за вычетом затрат на пересылку. Интернет-магазин имеет право отказать в возврате в случаях обнаружения нарушений условий сохранения товарного вида.</p>
+            `,
+            'publicOffer': `
+                <h3>1. Термины и определения</h3>
+                <p><strong>1.1.1. «Покупатель»</strong> – любое дееспособное лицо, намеренное заказать или приобрести Товары для личных нужд.</p>
+                <p><strong>1.1.2. «Товары»</strong> – перечень продукции Продавца, представленный на Сайте.</p>
+                <h3>2. Общие положения</h3>
+                <p>2.1. Продавец и Покупатель гарантируют правоспособность и дееспособность.</p>
+                <p>2.2. Покупатель обязуется ознакомиться с условиями настоящей оферты.</p>
+                <p>2.3. Продавец оставляет за собой право вносить изменения в настоящую оферту.</p>
+                <h3>3. Предмет договора</h3>
+                <p>3.1. Продавец продает Товары по ценам на Сайте и доставляет их Курьерской службой.</p>
+                <p>3.2. Право собственности переходит к Покупателю в момент приемки.</p>
+                <h3>4. Оформление заказа</h3>
+                <p>4.1. Заказ оформляется посредством электронной формы на Сайте.</p>
+                <p>4.2. Покупатель обязуется предоставить достоверные данные.</p>
+                <h3>5. Уведомление покупателя</h3>
+                <p>5.1. Продавец вправе отправлять сервисные сообщения о заказе.</p>
+                <h3>6. Доставка товара</h3>
+                <p>6.1. Доставка осуществляется Курьерской службой по адресу Покупателя.</p>
+                <h3>7. Оплата заказа</h3>
+                <p>7.1. Оплата производится банковской картой на Сайте.</p>
+                <h3>8. Возврат и обмен</h3>
+                <p>8.1. Покупатель может возвратить Товар ненадлежащего качества.</p>
+            `,
+            'privacyPolicy': `
+                <h3>1. Определения и термины</h3>
+                <p><strong>1.1. Сайт</strong> – сайт Компании Luminary.shop.</p>
+                <p><strong>1.2. Клиент</strong> – физическое лицо, использующее сайт Компании.</p>
+                <p><strong>1.3. Персональные данные</strong> – информация о Клиенте.</p>
+                <h3>2. Цели сбора персональных данных</h3>
+                <ul>
+                    <li>исполнение обязательств по продаже товаров;</li>
+                    <li>оформление заказа;</li>
+                    <li>обратная связь и поддержка;</li>
+                    <li>уведомление о состоянии заказа.</li>
+                </ul>
+                <h3>3. Информация, подлежащая обработке</h3>
+                <p>ФИО, телефон, email, адрес доставки, IP-адрес, cookies.</p>
+                <h3>4. Обработка и использование</h3>
+                <p>Обработка осуществляется без ограничения срока, любым законным способом.</p>
+                <h3>5. Дополнительные условия</h3>
+                <p>Компания вправе вносить изменения в политику конфиденциальности.</p>
+            `,
+            'care': `
+                <h3>Для быстрой очистки от мелкой пыли</h3>
+                <p>используйте влажную салфетку или слегка мокрую тряпку. Пройдитесь по всей поверхности ковра. Дайте высохнуть 3–4 минуты.</p>
+                <h3>Для глубокой очистки</h3>
+                <ol>
+                    <li>Положите ковер в ванну.</li>
+                    <li>Включите слегка теплую воду.</li>
+                    <li>Нанесите моющее средство на загрязненные участки.</li>
+                    <li>Тщательно смойте мыло под струей воды.</li>
+                    <li>Положите ковер сушиться на плоскую поверхность.</li>
+                </ol>
+                <h3>Важно!</h3>
+                <p>Коврик следует медленно отлеплять от поверхности, чтобы не повредить липкое основание.</p>
+            `,
+            'cooperation': '<p>Раздел в разработке. Свяжитесь с нами для получения информации о сотрудничестве.</p>',
+            'support': '<p>Вы можете связаться с нами через <u>qweqweqwe@mail.world</u> или <u>+7 666-666-66-66</u></p>'
+        };
+
+        // ===================== REVIEWS DATA =====================
+        const allReviews = [
+            {
+                id: 1,
+                name: "Александр К.",
+                initials: "АК",
+                rating: 5,
+                product: "Luminary Dark Hyperspeed",
+                date: "2026-04-28",
+                text: "Лучший ковёр, который у меня был. Поверхность невероятно гладкая, курсор мыши скользит как по маслу. За месяц использования никаких следов износа. Рекомендую всем, кто играет в шутеры.",
+                helpful: 42,
+                verified: true
+            },
+            {
+                id: 2,
+                name: "Дмитрий В.",
+                initials: "ДВ",
+                rating: 5,
+                product: "Luminary Whiteout XXL",
+                date: "2026-04-25",
+                text: "Взял XXL версию — стол теперь полностью покрыт. Выглядит минималистично и дорого. Качество швов идеальное. Играю с низкой чувствительностью, наконец-то мышка не уезжает за край.",
+                helpful: 38,
+                verified: true
+            },
+            {
+                id: 3,
+                name: "Мария С.",
+                initials: "МС",
+                rating: 4,
+                product: "Luminary TacControl",
+                date: "2026-04-20",
+                text: "Хороший ковёр для точного контроля. Единственный минус — хотелось бы чуть больше вариантов размеров. В остальном всё на высоте: покрытие, подложка, упаковка.",
+                helpful: 29,
+                verified: true
+            },
+            {
+                id: 4,
+                name: "Игорь Л.",
+                initials: "ИЛ",
+                rating: 5,
+                product: "Luminary Dark Hyperspeed",
+                date: "2026-04-15",
+                text: "Перешёл с QCK+ и не жалею. Скорость выше, при этом контроль не пострадал. Покрытие действительно премиальное — чувствуется разница. Доставка была быстрой, упаковка аккуратная.",
+                helpful: 51,
+                verified: true
+            },
+            {
+                id: 5,
+                name: "Евгений П.",
+                initials: "ЕП",
+                rating: 5,
+                product: "Luminary Velocity White",
+                date: "2026-04-10",
+                text: "Компактный, но очень качественный. Идеально для небольших столов. Резиновая основа не скользит вообще. Скорость покрытия — огонь для аркад и MOBА.",
+                helpful: 24,
+                verified: false
+            },
+            {
+                id: 6,
+                name: "Артём Н.",
+                initials: "АН",
+                rating: 4,
+                product: "Luminary Whiteout XXL",
+                date: "2026-04-05",
+                text: "Отличный ковёр за свою цену. XXL размер покрывает весь мой стол 160x80. Покрытие speed — для меня идеально. Минус одна звезда только за то, что края могли бы быть прошиты аккуратнее.",
+                helpful: 19,
+                verified: true
+            },
+            {
+                id: 7,
+                name: "Кирилл Д.",
+                initials: "КД",
+                rating: 5,
+                product: "Luminary TacControl",
+                date: "2026-03-30",
+                text: "Для Valorant и CS2 — идеальный выбор. Контроль на высшем уровне, микро-подводки стали стабильнее. Подложка из резины отлично держится на столе. Берите, не пожалеете.",
+                helpful: 67,
+                verified: true
+            },
+            {
+                id: 8,
+                name: "Ольга М.",
+                initials: "ОМ",
+                rating: 3,
+                product: "Luminary Dark Hyperspeed",
+                date: "2026-03-22",
+                text: "Ковёр хороший, но ожидала чуть большего за эту цену. Покрытие приятное, но после двух месяцев появились небольшие потёртости в месте, где я кладу запястье. Возможно, это индивидуально.",
+                helpful: 15,
+                verified: true
+            },
+            {
+                id: 9,
+                name: "Владислав Р.",
+                initials: "ВР",
+                rating: 5,
+                product: "Luminary Whiteout XXL",
+                date: "2026-03-15",
+                text: "Третий ковёр Luminary — покупаю в подарок друзьям. Качество стабильно высокое. XXL версия — это топ. Минималистичный чёрный дизайн подходит под любой сетап. Упаковка тоже на уровне.",
+                helpful: 44,
+                verified: true
+            },
+            {
+                id: 10,
+                name: "Сергей Т.",
+                initials: "СТ",
+                rating: 4,
+                product: "Luminary Velocity White",
+                date: "2026-03-08",
+                text: "Хороший ковёр для своей цены. Скоростное покрытие отлично подходит для шутеров. Хотелось бы чуть больше площади, но для формата 500x450 — отлично.",
+                helpful: 12,
+                verified: false
+            },
+            {
+                id: 11,
+                name: "Андрей Г.",
+                initials: "АГ",
+                rating: 5,
+                product: "Luminary TacControl",
+                date: "2026-02-28",
+                text: "Наконец-то нашёл ковёр, который не скользит по столу! Резиновая база — просто монстр. Контроль идеален для снайперских винтовок. Рекомендую всем, кто играет на низкой сенсе.",
+                helpful: 33,
+                verified: true
+            },
+            {
+                id: 12,
+                name: "Никита Б.",
+                initials: "НБ",
+                rating: 5,
+                product: "Luminary Dark Hyperspeed",
+                date: "2026-02-20",
+                text: "Флагман оправдывает своё название. Гиперскорость + контроль = идеальный баланс. Играю в Apex Legends, движения стали плавнее, прицеливание точнее. Топ за свои деньги.",
+                helpful: 58,
+                verified: true
+            },
+            {
+                id: 13,
+                name: "Павел Ш.",
+                initials: "ПШ",
+                rating: 2,
+                product: "Luminary Velocity White",
+                date: "2026-02-15",
+                text: "Не подошёл мне. Слишком скользкое покрытие для моих задач. Также заметил, что края начинают загибаться после пары недель. Возможно, бракованная партия. Надеюсь, поддержка поможет.",
+                helpful: 8,
+                verified: true
+            },
+            {
+                id: 14,
+                name: "Тимур К.",
+                initials: "ТК",
+                rating: 5,
+                product: "Luminary Whiteout XXL",
+                date: "2026-02-10",
+                text: "Огромный, качественный, стильный. Поставил под клавиатуру и мышь — теперь всё в одной плоскости. Никаких стыков между поверхностями. Качество покрытия превосходное.",
+                helpful: 41,
+                verified: true
+            },
+            {
+                id: 15,
+                name: "Роман И.",
+                initials: "РИ",
+                rating: 4,
+                product: "Luminary Dark Hyperspeed",
+                date: "2026-02-01",
+                text: "В целом доволен покупкой. Покрытие действительно быстрое, мышка летает. Единственное — хотелось бы, чтобы ковёр был чуть толще для большего комфорта запястья.",
+                helpful: 17,
+                verified: false
+            },
+            {
+                id: 16,
+                name: "Максим О.",
+                initials: "МО",
+                rating: 1,
+                product: "Luminary TacControl",
+                date: "2026-01-25",
+                text: "Пришёл с дефектом — кривой срез с одной стороны. Возможно, это брак конкретного экземпляра. Написал в поддержку, жду ответ. Покрытие вроде нормальное, но внешний вид подпорчен.",
+                helpful: 5,
+                verified: true
+            },
+            {
+                id: 17,
+                name: "Алина В.",
+                initials: "АВ",
+                rating: 5,
+                product: "Luminary Whiteout XXL",
+                date: "2026-01-18",
+                text: "Покупала мужу на день рождения. Он в восторге! Говорит, что это лучший ковёр, который у него когда-либо был. Красивый минималистичный дизайн, отлично вписался в его игровой сетап.",
+                helpful: 36,
+                verified: false
+            },
+            {
+                id: 18,
+                name: "Денис Ф.",
+                initials: "ДФ",
+                rating: 5,
+                product: "Luminary TacControl",
+                date: "2026-01-10",
+                text: "Control — это название говорит само за себя. Для тактических шутеров идеально. Микрокорректировки прицела стали точнее. Резиновая основа не двигается вообще. 10/10.",
+                helpful: 47,
+                verified: true
+            }
+        ];
+
+        let currentFilter = 'all';
+        let currentSort = 'newest';
+        let visibleCount = 6;
+        let votedReviews = new Set();
+
+        function getFilteredReviews() {
+            let filtered = [...allReviews];
+
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(r => r.rating === currentFilter);
+            }
+
+            switch (currentSort) {
+                case 'newest':
+                    filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+                    break;
+                case 'oldest':
+                    filtered.sort((a, b) => new Date(a.date) - new Date(b.date));
+                    break;
+                case 'highest':
+                    filtered.sort((a, b) => b.rating - a.rating);
+                    break;
+                case 'lowest':
+                    filtered.sort((a, b) => a.rating - b.rating);
+                    break;
+                case 'helpful':
+                    filtered.sort((a, b) => b.helpful - a.helpful);
+                    break;
+            }
+
+            return filtered;
+        }
+
+        function renderStars(rating) {
+            let html = '';
+            for (let i = 1; i <= 5; i++) {
+                html += `<span class="star ${i > rating ? 'empty' : ''}">★</span>`;
+            }
+            return html;
+        }
+
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const months = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+            return `${date.getDate()} ${months[date.getMonth()]} ${date.getFullYear()}`;
+        }
+
+        function renderReviews() {
+            const filtered = getFilteredReviews();
+            const visible = filtered.slice(0, visibleCount);
+            const container = document.getElementById('reviewsList');
+
+            if (visible.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 60px 20px; color: var(--gray);">
+                        <p style="font-size: 1.2rem; margin-bottom: 10px;">Нет отзывов с таким фильтром</p>
+                        <button class="filter-btn" onclick="filterReviews('all')" style="margin-top: 15px;">Сбросить фильтры</button>
+                    </div>
+                `;
+                document.getElementById('loadMoreContainer').style.display = 'none';
+                return;
+            }
+
+            container.innerHTML = visible.map(review => `
+                <div class="review-card" data-id="${review.id}">
+                    <div class="review-header">
+                        <div class="review-author">
+                            <div class="review-avatar">${review.initials}</div>
+                            <div>
+                                <div class="review-name">
+                                    ${review.name}
+                                    ${review.verified ? `
+                                        <span class="verified-badge">
+                                            <svg viewBox="0 0 24 24" fill="none" stroke="#4caf50" stroke-width="2.5">
+                                                <path d="M20 6L9 17l-5-5"/>
+                                            </svg>
+                                            Подтверждённая покупка
+                                        </span>
+                                    ` : ''}
+                                </div>
+                                <div class="review-meta">${review.product}</div>
+                            </div>
+                        </div>
+                        <span class="review-product-tag">${review.product}</span>
+                    </div>
+                    <div class="review-stars">
+                        ${renderStars(review.rating)}
+                    </div>
+                    <div class="review-text">${review.text}</div>
+                    <div class="review-footer">
+                        <span class="review-date">${formatDate(review.date)}</span>
+                        <div class="review-helpful">
+                            <button class="helpful-btn ${votedReviews.has(review.id) ? 'voted' : ''}" onclick="voteHelpful(${review.id}, this)">
+                                ${votedReviews.has(review.id) ? '✓ Полезно' : 'Полезно'}
+                            </button>
+                            <span class="helpful-count">${review.helpful}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            const loadMoreContainer = document.getElementById('loadMoreContainer');
+            if (visible.length >= filtered.length) {
+                loadMoreContainer.style.display = 'none';
+            } else {
+                loadMoreContainer.style.display = 'block';
+            }
+        }
+
+        function filterReviews(rating) {
+            currentFilter = rating;
+            visibleCount = 6;
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            renderReviews();
+        }
+
+        function sortReviews() {
+            currentSort = document.getElementById('sortSelect').value;
+            visibleCount = 6;
+            renderReviews();
+        }
+
+        function loadMore() {
+            visibleCount += 6;
+            renderReviews();
+        }
+
+        function voteHelpful(reviewId, btn) {
+            if (votedReviews.has(reviewId)) return;
+
+            votedReviews.add(reviewId);
+            const review = allReviews.find(r => r.id === reviewId);
+            if (review) {
+                review.helpful++;
+            }
+
+            btn.classList.add('voted');
+            btn.textContent = '✓ Полезно';
+
+            const countEl = btn.parentElement.querySelector('.helpful-count');
+            countEl.textContent = review.helpful;
+        }
+
+        function submitReview(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('reviewerName').value.trim();
+            const email = document.getElementById('reviewerEmail').value.trim();
+            const product = document.getElementById('reviewerProduct').value;
+            const ratingEl = document.querySelector('input[name="rating"]:checked');
+            const text = document.getElementById('reviewerText').value.trim();
+
+            if (!name || !email || !product || !ratingEl || !text) {
+                showNotification('Заполните все поля и поставьте оценку');
+                return;
+            }
+
+            const rating = parseInt(ratingEl.value);
+            const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+
+            const today = new Date();
+            const dateStr = today.toISOString().split('T')[0];
+
+            const newReview = {
+                id: Date.now(),
+                name: name,
+                initials: initials,
+                rating: rating,
+                product: product,
+                date: dateStr,
+                text: text,
+                helpful: 0,
+                verified: false
+            };
+
+            allReviews.unshift(newReview);
+
+            visibleCount = 6;
+            currentFilter = 'all';
+            currentSort = 'newest';
+
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('.filter-btn').classList.add('active');
+            document.getElementById('sortSelect').value = 'newest';
+
+            document.getElementById('reviewForm').reset();
+
+            renderReviews();
+
+            setTimeout(() => {
+                document.querySelector('.review-card').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+
+            showNotification('Отзыв успешно опубликован!');
+        }
+
+        // ===================== CART =====================
+        let cart = [];
+
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ name, price, quantity: 1 });
+            }
+            updateCartCount();
+            showNotification(name + ' добавлен в корзину');
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartCount();
+            renderCart();
+        }
+
+        function updateCartCount() {
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        function openCart() {
+            renderCart();
+            document.getElementById('cartModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            document.getElementById('cartModal').style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        function renderCart() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">Корзина пуста</p>';
+                cartTotal.style.display = 'none';
+                checkoutBtn.style.display = 'none';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                total += item.price * item.quantity;
+                html += `
+                    <div class="cart-item">
+                        <div class="cart-item-image">PAD</div>
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>${item.price.toLocaleString()} ₽ x ${item.quantity}</p>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${index})">✕</button>
+                    </div>
+                `;
+            });
+
+            cartItems.innerHTML = html;
+            document.getElementById('totalPrice').textContent = total.toLocaleString() + ' ₽';
+            cartTotal.style.display = 'flex';
+            checkoutBtn.style.display = 'block';
+        }
+
+        function checkout() {
+            if (cart.length === 0) return;
+            alert('Заказ оформлен! Сумма: ' + document.getElementById('totalPrice').textContent);
+            cart = [];
+            updateCartCount();
+            closeCart();
+        }
+
+        // ===================== MODALS =====================
+        function openFooterModal(title, modalId) {
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalText').innerHTML = footerContent[modalId] || '<p>Информация временно недоступна</p>';
+            document.getElementById('footerModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFooterModal() {
+            document.getElementById('footerModal').style.display = 'none';
+            document.body.style.overflow = '';
+        }
+
+        // ===================== NOTIFICATION =====================
+        function showNotification(message) {
+            const existing = document.querySelector('.notification');
+            if (existing) existing.remove();
+
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // ===================== MOBILE MENU =====================
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            if (navLinks.style.display === 'flex') {
+                navLinks.style.display = 'none';
+            } else {
+                navLinks.style.display = 'flex';
+                navLinks.style.flexDirection = 'column';
+                navLinks.style.position = 'absolute';
+                navLinks.style.top = '70px';
+                navLinks.style.left = '0';
+                navLinks.style.right = '0';
+                navLinks.style.background = '#000';
+                navLinks.style.padding = '20px';
+                navLinks.style.borderBottom = '1px solid #333';
+            }
+        }
+
+        // ===================== SMOOTH SCROLL =====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===================== CLOSE MODALS ON CLICK OUTSIDE =====================
+        window.onclick = function(event) {
+            const footerModal = document.getElementById('footerModal');
+            const cartModal = document.getElementById('cartModal');
+            if (event.target === footerModal) closeFooterModal();
+            if (event.target === cartModal) closeCart();
+        }
+
+        // ===================== KEYBOARD =====================
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeFooterModal();
+                closeCart();
+            }
+        });
+
+        // ===================== INIT =====================
+        renderReviews();
+    </script>
+    <script>
+        function openAccount(){
+        
+            const currentUser = localStorage.getItem('luminaryCurrentUser');
+        
+            if(currentUser){
+        
+                // Пользователь вошел
+                window.location.href = 'indexprofile.html';
+        
+            } else {
+        
+                // Пользователь не вошел
+                window.location.href = 'indexlogin.html';
+            }
+        }
+        </script>
+</body>
+</html>
+

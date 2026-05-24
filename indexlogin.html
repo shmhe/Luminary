@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luminary — Вход</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+.login-section {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 140px 20px 80px;
+    background: #000;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 520px;
+    background: #0a0a0a;
+    border: 1px solid #222;
+    padding: 45px;
+}
+
+.login-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.login-subtitle {
+    color: #888;
+    text-align: center;
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 16px;
+    background: #000;
+    border: 1px solid #333;
+    color: white;
+    font-size: 0.95rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.login-form input:focus {
+    border-color: white;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 16px;
+    background: white;
+    color: black;
+    border: none;
+    cursor: pointer;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: 0.3s;
+}
+
+.login-btn:hover {
+    background: #ccc;
+}
+
+.login-footer {
+    margin-top: 25px;
+    text-align: center;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.login-footer a {
+    color: white;
+    text-decoration: none;
+}
+
+.login-footer a:hover {
+    text-decoration: underline;
+}
+
+@media(max-width:768px){
+    .login-container {
+        padding: 30px;
+    }
+
+    .login-title {
+        font-size: 1.5rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="index.html" class="logo">
+            <img class="logo-icon" src="img/logo.png" alt="">
+            <span class="logo-text">Luminary</span>
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="indexaboutus.html">О нас</a></li>
+            <li><a href="indexreviews.html">Отзывы</a></li>
+            <li><a href="indexmousepad.html">Ковры</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="login-section">
+    <div class="login-container">
+
+        <h1 class="login-title">Вход в аккаунт</h1>
+
+        <p class="login-subtitle">
+            Войдите чтобы отслеживать свои заказы,
+            управлять аккаунтом и покупками.
+        </p>
+
+        <form class="login-form" id="loginForm">
+            <input type="email" id="loginEmail" placeholder="Email" required>
+
+            <input type="password" id="loginPassword" placeholder="Пароль" required>
+
+            <button type="submit" class="login-btn">
+                Войти
+            </button>
+        </form>
+
+        <div class="login-footer">
+            Нет аккаунта?
+            <a href="indexreg.html">Создать аккаунт</a>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <div class="footer-bottom">
+        <div class="footer-logo">
+            <img class="footer-logo" src="img/logo.png" alt="">
+            <span class="footer-logo-text">Luminary</span>
+        </div>
+        <p class="footer-copyright">© 2026 Luminary. Все права защищены.</p>
+    </div>
+</footer>
+
+<script>
+    const loginForm = document.getElementById('loginForm');
+    
+    loginForm.addEventListener('submit', function(e){
+    
+        e.preventDefault();
+    
+        const email = document.getElementById('loginEmail').value.trim();
+    
+        const password = document.getElementById('loginPassword').value.trim();
+    
+        const users = JSON.parse(localStorage.getItem('luminaryUsers')) || [];
+    
+        const foundUser = users.find(user =>
+            user.email === email &&
+            user.password === password
+        );
+    
+        if(!foundUser){
+            alert('Неверный email или пароль');
+            return;
+        }
+    
+        localStorage.setItem(
+            'luminaryCurrentUser',
+            JSON.stringify(foundUser)
+        );
+    
+        alert('Вход успешен');
+    
+        window.location.href = 'indexprofile.html';
+    });
+    </script>
+
+</body>
+</html>
